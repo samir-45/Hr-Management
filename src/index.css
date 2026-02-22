@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #4f46e5;
+  --color-primary-light: #818cf8;
+  --color-primary-dark: #3730a3;
+  --color-accent: #06b6d4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-sidebar: #0f172a;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active: #4f46e5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'DM Sans', sans-serif;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/60 shadow-sm;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-md hover:border-slate-300/60 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply bg-white text-slate-700 px-5 py-2.5 rounded-xl font-medium text-sm border border-slate-200 transition-all duration-200 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 hover:bg-red-700 hover:shadow-lg hover:shadow-red-500/25 active:scale-[0.98];
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder-slate-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-slate-900 tracking-tight;
+  }
+}
+
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+  .card-hover {
+    @apply hover:translate-y-0;
+  }
+
+  /* Improve tap targets */
+  button, a {
+    min-height: 44px;
+  }
+
+  /* Better table scroll hints */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
